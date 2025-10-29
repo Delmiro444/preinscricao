@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha de Inscrição - Centro de Formação Poder do Saber</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #fff;
+      color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* 🔙 Botão Voltar */
+    .voltar-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 1rem;
+      background: none;
+      border: none;
+      color: #000;
+      cursor: pointer;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .voltar-btn:hover {
+      color: #555;
+    }
+
+    .voltar-btn span {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .form-container {
+      background: #fff;
+      color: #000;
+      border: 1.5px solid #000;
+      border-radius: 10px;
+      padding: 30px 40px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.7rem;
+      letter-spacing: 0.5px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    label {
+      width: 100%;
+      font-weight: bold;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+
+    input, select {
+      width: 100%;
+      max-width: 420px;
+      padding: 10px;
+      border: 1px solid #000;
+      border-radius: 5px;
+      background: #fff;
+      color: #000;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #333;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 25px;
+      padding: 12px;
+      background-color: #000;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background-color: #333;
+    }
+
+    .info {
+      background: #f8f8f8;
+      border: 1px solid #ccc;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 10px;
+      width: 100%;
+      max-width: 420px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔙 Botão de Voltar -->
+  <button class="voltar-btn" onclick="window.history.back()">
+    <span>←</span> Voltar
+  </button>
+
+  <div class="form-container">
+    <h1>Ficha de Inscrição</h1>
+
+    <form id="inscricaoForm">
+      <label for="nome">Nome Completo:</label>
+      <input type="text" id="nome" placeholder="Ex: João Manuel da Silva" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="exemplo@email.com" required>
+
+      <label for="telefone">Número de Telefone:</label>
+      <input type="tel" id="telefone" placeholder="Ex: 923 456 789" required>
+
+      <label for="dataNascimento">Data de Nascimento:</label>
+      <input type="date" id="dataNascimento" required>
+
+      <label for="bi">Nº do Bilhete de Identidade:</label>
+      <input type="text" id="bi" placeholder="Ex: 012345678LA045" required>
+
+      <label for="curso">Curso Técnico:</label>
+      <select id="curso" required>
+        <option value="">Selecione um curso</option>
+        <option>Soldadura indústrial</option>
+        <option>Reparação de Telefone</option>
+        <option>Técnico de finanças</option>
+        <option>Electricidade Industrial</option>
+        <option>Baba</option>
+        <option>Pintura profissional</option>
+        <option>Canalizador Industrial</option>
+         <option>DJ-Club</option>
+          <option>Acabamento de obras</option>
+           <option>Make-Up profissional</option>
+            <option>Reparação de motores</option>
+             <option>Manicure / pedicure</option>
+              <option>Call center</option>
+               <option>Higiene & segurança no trabalho</option>
+                <option>Tatuador profissional</option>
+                 <option>Pianista</option>
+                  <option>Secretáriado</option>
+      </select>
+
+      <label for="horario">Horário do Curso:</label>
+      <select id="horario" required>
+        <option value="">Selecione o horário</option>
+        <option>08h00 – 10h00</option>
+        <option>12h00 – 14h00</option>
+        <option>15h00 – 17h00</option>
+      </select>
+
+      <label for="turno">Turno:</label>
+      <select id="turno" required>
+        <option value="">Selecione o turno</option>
+        <option>Manhã</option>
+        <option>Tarde</option>
+        <option>Noite</option>
+      </select>
+
+      <label>Referência de Pagamento (Banco BAI):</label>
+      <div class="info">
+        <strong>Banco:</strong> BAI Angola<br>
+        <strong>NIB:</strong> 0033 0000 0000 1234 5678 9101<br>
+        <strong>IBAN:</strong> AO06 0033 0000 0000 1234 5678 9101<br>
+        <strong>Referência:</strong> PODER-BAI-2025-001
+      </div>
+
+      <button type="submit" class="btn">Gerar Ficha de Inscrição</button>
+    </form>
+  </div>
+
+  <script>
+    const { jsPDF } = window.jspdf;
+
+    document.getElementById('inscricaoForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const nome = document.getElementById('nome').value;
+      const email = document.getElementById('email').value;
+      const telefone = document.getElementById('telefone').value;
+      const dataNascimento = document.getElementById('dataNascimento').value;
+      const bi = document.getElementById('bi').value;
+      const curso = document.getElementById('curso').value;
+      const horario = document.getElementById('horario').value;
+      const turno = document.getElementById('turno').value;
+
+      const dataAtual = new Date();
+      const dataInscricao = dataAtual.toLocaleDateString('pt-BR');
+
+      const banco = "Banco: BAI Angola";
+      const nib = "NIB: 0033 0000 0000 1234 5678 9101";
+      const iban = "IBAN: AO06 0033 0000 0000 1234 5678 9101";
+      const referencia = "Referência: PODER-BAI-2025-001";
+
+      const doc = new jsPDF();
+
+      // Cabeçalho
+      doc.setFontSize(18);
+      doc.text("Centro de Formação Poder do Saber", 105, 20, null, null, "center");
+      doc.setFontSize(14);
+      doc.text("Ficha de Inscrição", 105, 30, null, null, "center");
+      doc.line(20, 35, 190, 35);
+
+      doc.setFontSize(12);
+      doc.text(`Nome Completo: ${nome}`, 20, 50);
+      doc.text(`Email: ${email}`, 20, 60);
+      doc.text(`Telefone: ${telefone}`, 20, 70);
+      doc.text(`Data de Nascimento: ${dataNascimento}`, 20, 80);
+      doc.text(`Nº do BI: ${bi}`, 20, 90);
+      doc.text(`Curso Técnico: ${curso}`, 20, 100);
+      doc.text(`Horário do Curso: ${horario}`, 20, 110);
+      doc.text(`Turno: ${turno}`, 20, 120);
+      doc.text(`Data da Inscrição: ${dataInscricao}`, 20, 130);
+
+      doc.setFontSize(12);
+      doc.text("Informações para Pagamento:", 20, 150);
+      doc.text(banco, 20, 160);
+      doc.text(nib, 20, 170);
+      doc.text(iban, 20, 180);
+      doc.text(referencia, 20, 190);
+
+      doc.text("__________________________________", 20, 220);
+      doc.text("Assinatura do Aluno", 20, 230);
+
+      doc.line(20, 240, 190, 240);
+      doc.setFontSize(10);
+      doc.text("Por favor, efetue o pagamento e apresente esta ficha na secretaria com o comprovativo.", 105, 250, null, null, "center");
+
+      doc.save(`Ficha_Inscricao_${nome}.pdf`);
+    });
+  </script>
+
+</body>
+</html>

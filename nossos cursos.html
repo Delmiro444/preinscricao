@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cursos</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+   
+  </style>
+</head>
+<body>
+  <!-- Top progress -->
+  <div class="progress-top" id="progressTop"></div>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen" aria-hidden="false">
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="loading-text">CARREGANDO</div>
+    <div class="loading-progress" aria-hidden="true">
+      <div class="loading-bar" id="loadingBar"></div>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logo">Centro de formação</div>
+
+      <div class="hamburger" id="hamburger" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </div>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html" class="nav-link">Página inicial</a></li>
+        <li><a href="Serviços.html" class="nav-link">Serviços</a></li>
+       
+        <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-content reveal" data-reveal>
+      <h1>Inscreva-te Já</h1>
+      <p>Documentação organizada os seguindo os termos de lei.</p>
+      <p>Atendimento: O mais rápido e eficiente possível</p>
+      <a href="inscrição.html" class="hero-cta">Inscrição online</a>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="section team-section">
+    <div class="container">
+      <div class="team-scroll-container">
+        <div class="team-grid">
+          <div class="team-card reveal" data-reveal>
+            <img src="img22.jpg" alt="Membro da Equipa 1">
+            <h3>Formador A</h3>
+            <p>Especialista com X anos de experiência.</p>
+          </div>
+
+          <div class="team-card reveal" data-reveal>
+            <img src="img61.jpg" alt="Membro da Equipa 2">
+            <h3>Formador B</h3>
+            <p>Leva a prática para o centro da formação.</p>
+          </div>
+
+          <div class="team-card reveal" data-reveal>
+            <img src="img62.png" alt="Membro da Equipa 3">
+            <h3>Formador C</h3>
+            <p>Metodologias modernas e aplicáveis.</p>
+          </div>
+
+          <div class="team-card reveal" data-reveal>
+            <img src="img22.jpg" alt="Membro da Equipa 4">
+            <h3>Formador D</h3>
+            <p>Foco em resultados reais.</p>
+          </div>
+
+          <!-- duplicates to create scroll effect -->
+          <div class="team-card reveal" data-reveal>
+            <img src="img15.jpg" alt="Membro da Equipa 1">
+          </div>
+          <div class="team-card reveal" data-reveal>
+            <img src="img0.jpg" alt="Membro da Equipa 2">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES / CARDS -->
+  <main>
+    <section id="services" class="mt-40">
+      <div class="container">
+        <div class="card reveal" data-reveal>
+          <img src="im8.jpg" alt="Electricidade residêncial">
+          <div class="card-content">
+            <h3>Electricidade residêncial</h3>
+            <div class="divider"></div>
+            <p>Torna-se em um técnico de electricidade residêncial, curso apropriado para quem deseja crescer na área de eletricidade, com as aptidões que levar o aluno em um nivel profissional pronto para atuar no mercado, curso que tem a duração 1 ano...</p>
+          </div>
+        </div>
+
+        <div class="card reveal" data-reveal>
+          <img src="img11.jpg" alt="Soldadura indústrial">
+          <div class="card-content">
+            <h3>Soldadura indústrial</h3>
+            <div class="divider"></div>
+            <p>A melhor qualificação que poderás ter sobre a soldadura indústrial esse curso tem a duração de 1 ano 3 meses, capacitar o aluno com teorias claras e a prática baseando na vida real.</p>
+          </div>
+        </div>
+
+        <div class="card reveal" data-reveal>
+          <img src="img20.jpg" alt="Reparação de motores">
+          <div class="card-content">
+            <h3>Reparação de motores</h3>
+            <div class="divider"></div>
+            <p>Torna-se técnico especializado em reparação de motores e seja você a solução de muitos recrutadores...</p>
+          </div>
+        </div>
+
+        <div class="card reveal" data-reveal>
+          <img src="img53.jpg" alt="Construção Civil">
+          <div class="card-content">
+            <h3>Construção Civil</h3>
+            <div class="divider"></div>
+            <p>Capacita-se nessa área abrangente, que vai trazer soluções para você e para a sociedade...</p>
+          </div>
+        </div>
+
+        <div class="card reveal" data-reveal>
+          <img src="img1.jpg" alt="Manicure e pedicure">
+          <div class="card-content">
+            <h3>Manicure e pedicure</h3>
+            <div class="divider"></div>
+            <p>Este curso tornará você em profissional de Manicure e pedicure, entendendo a anatomia das mãos e dos pés...</p>
+          </div>
+        </div>
+
+        <div class="card reveal" data-reveal>
+          <img src="img31.jpg" alt="Reparação de telefones">
+          <div class="card-content">
+            <h3>Reparação de telefones</h3>
+            <div class="divider"></div>
+            <p>Disfruta das oportunidades que esse mundo de reparação de telefones traz para você...</p>
+          </div>
+        </div>
+
+        <div class="card reveal" data-reveal>
+          <img src="img41.jpg" alt="Call Center">
+          <div class="card-content">
+            <h3>Call Center</h3>
+            <div class="divider"></div>
+            <p>O serviço de call center nos últimos 30 anos se tornou indispensável, para as empresas...</p>
+          </div>
+        </div>
+
+        <div class="card reveal" data-reveal>
+          <img src="img32.jpg" alt="Técnico de finanças">
+          <div class="card-content">
+            <h3>Montagem de placas solar</h3>
+            <div class="divider"></div>
+            <p>Essa área financeira dará a oportunidade do aluno ser o mais autonomo possivel...</p>
+          </div>
+        </div>
+
+
+         <div class="card reveal" data-reveal>
+          <img src="img49.jpg" alt="Call Center">
+          <div class="card-content">
+            <h3>Higiene & Sugurança (H.S.T)</h3>
+            <div class="divider"></div>
+            <p>O serviço de call center nos últimos 30 anos se tornou indispensável, para as empresas...</p>
+          </div>
+        </div>
+
+        <div class="card reveal" data-reveal>
+          <img src="img11.jpg" alt="Técnico de finanças">
+          <div class="card-content">
+            <h3>Soldadura indústrial</h3>
+            <div class="divider"></div>
+            <p>Essa área financeira dará a oportunidade do aluno ser o mais autonomo possivel...</p>
+          </div>
+        </div>
+        
+
+         <div class="card reveal" data-reveal>
+          <img src="img54.jpg" alt="Call Center">
+          <div class="card-content">
+            <h3>Acabamento de Obras</h3>
+            <div class="divider"></div>
+            <p>O serviço de call center nos últimos 30 anos se tornou indispensável, para as empresas...</p>
+          </div>
+        </div>
+
+        <div class="card reveal" data-reveal>
+          <img src="img55.jpg" alt="Técnico de finanças">
+          <div class="card-content">
+            <h3>Acabamento de Obras</h3>
+            <div class="divider"></div>
+            <p>Essa área financeira dará a oportunidade do aluno ser o mais autonomo possivel...</p>
+          </div>
+        </div>
+
+         <div class="card reveal" data-reveal>
+          <img src="img56.jpg" alt="Call Center">
+          <div class="card-content">
+            <h3>Babá</h3>
+            <div class="divider"></div>
+            <p>O serviço de call center nos últimos 30 anos se tornou indispensável, para as empresas...</p>
+          </div>
+        </div>
+
+       
+        <!-- repeats truncated for demo -->
+      </div>
+    </section>
+  </main>
+
+  <div class="social-icons reveal" data-reveal>
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer reveal" id="contact" data-reveal>
+    <p>&copy; 2025 Poder do Saber. Desenvolvido por real_delmiro444.</p>
+  </footer>
+
+ <script src="script.js"></script>
+</body>
+</html>

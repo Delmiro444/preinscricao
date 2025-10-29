@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Poder do Saber - Centro de Formação Profissional com cursos de qualidade e certificações reconhecidas. Transforme seu futuro conosco!">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <title>Poder do Saber - Centro de Formação Profissional</title>
+  
+  <style>
+    :root {
+      --color-primary: #F68704;
+      --color-secondary: #F66E13;
+      --color-accent: #FF9933;
+      --color-dark: #1a1a1a;
+      --color-text: #4a4a4a;
+      --color-text-light: #666;
+      --color-light: #f8fafc;
+      --color-white: #ffffff;
+      --color-success: #10b981;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+      --shadow-xl: 0 16px 48px rgba(0,0,0,0.2);
+      --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+      --border-radius: 16px;
+      --gradient-primary: linear-gradient(135deg, #F68704 0%, #F66E13 100%);
+      --gradient-dark: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.6) 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      color: var(--color-text);
+      background-color: var(--color-white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+   
+    #loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-white); /* fundo da tela de carregamento */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#loader .spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid var(--color-primary);
+  border-top: 6px solid var(--color-secondary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Animação do spinner */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+    /* Header */
+    .header {
+      background: var(--gradient-primary);
+      padding: 1.2rem 5%;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+    }
+
+    .header.scrolled {
+      padding: 0.8rem 5%;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .logo {
+      color: white;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      z-index: 1002;
+      letter-spacing: -0.5px;
+    }
+
+    .logo i {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      transition: var(--transition);
+      z-index: 1002;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.05);
+    }
+
+    .menu-toggle.active .fa-bars {
+      display: none;
+    }
+
+    .menu-toggle.active .fa-times {
+      display: block;
+    }
+
+    .menu-toggle .fa-times {
+      display: none;
+    }
+
+    nav {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      transition: var(--transition);
+      display: block;
+      position: relative;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 3px;
+      left: 1.2rem;
+      width: 0;
+      height: 2px;
+      background: white;
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    nav ul li a:hover::after {
+      width: calc(100% - 2.4rem);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: clamp(450px, 70vh, 750px);
+      overflow: hidden;
+      background: var(--color-dark);
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+      z-index: 1;
+    }
+
+    .hero img.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 4;
+      padding: 20px;
+      color: white;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      margin-bottom: 2rem;
+      max-width: 700px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      font-weight: 400;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 1rem 2.5rem;
+      background: var(--gradient-primary);
+      color: white;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      box-shadow: var(--shadow-xl);
+      transition: var(--transition);
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 60px rgba(246,135,4,0.4);
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 5;
+      padding: 12px 24px;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(10px);
+      border-radius: 50px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .dot:hover {
+      background: rgba(255,255,255,0.8);
+      transform: scale(1.1);
+    }
+
+    .dot.active {
+      background: var(--color-primary);
+      border-color: white;
+      transform: scale(1.3);
+      box-shadow: 0 0 15px rgba(246,135,4,0.6);
+    }
+
+    /* Welcome Section */
+    .welcome-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(60px, 10vw, 100px) 5%;
+      text-align: center;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: rgba(246,135,4,0.1);
+      border: 2px solid rgba(246,135,4,0.2);
+      border-radius: 50px;
+      color: var(--color-primary);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .welcome-section h1,
+    .welcome-section h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      color: var(--color-dark);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+
+    .welcome-section h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+    .welcome-section > p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      color: var(--color-text-light);
+      line-height: 1.8;
+      margin-bottom: 30px;
+      text-align: justify;
+    }
+
+    /* Requirements Section */
+    .requirements-section {
+      background: var(--color-light);
+      padding: clamp(60px, 10vw, 100px) 5%;
+    }
+
+    .requirements-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .requirements-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .requirements-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .requirement-item {
+      background: white;
+      padding: 24px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .requirement-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-primary);
+    }
+
+    .requirement-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(246,135,4,0.3);
+    }
+
+    .requirement-item p {
+      color: var(--color-text);
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 0;
+      flex: 1;
+    }
+
+    /* Opportunity Section */
+    .opportunity-section {
+      padding: clamp(60px, 10vw, 100px) 5%;
+    }
+
+    .opportunity-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+    }
+
+    .opportunity-card {
+      background: white;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .opportunity-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--color-primary);
+    }
+
+    .opportunity-image {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .opportunity-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .opportunity-card:hover .opportunity-image img {
+      transform: scale(1.1);
+    }
+
+    .opportunity-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-dark);
+      opacity: 0;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opportunity-card:hover .opportunity-overlay {
+      opacity: 1;
+    }
+
+    .opportunity-overlay i {
+      color: white;
+      font-size: 3rem;
+    }
+
+    .opportunity-content {
+      padding: 32px;
+    }
+
+    .opportunity-content h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--color-dark);
+      margin-bottom: 16px;
+    }
+
+    .opportunity-divider {
+      width: 60px;
+      height: 4px;
+      background: var(--gradient-primary);
+      margin-bottom: 16px;
+      border-radius: 2px;
+    }
+
+    .opportunity-content p {
+      color: var(--color-text-light);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: var(--gradient-primary);
+      color: white;
+      padding: clamp(60px, 10vw, 100px) 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      animation: rotate 30s linear infinite;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cta-content h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .cta-content p {
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      margin-bottom: 40px;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-btn {
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cta-btn-primary {
+      background: white;
+      color: var(--color-primary);
+    }
+
+    .cta-btn-primary:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .cta-btn-secondary {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 2px solid white;
+      backdrop-filter: blur(10px);
+    }
+
+    .cta-btn-secondary:hover {
+      background: white;
+      color: var(--color-primary);
+      transform: translateY(-5px);
+    }
+
+    /* Scroll Top Button */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 56px;
+      height: 56px;
+      background: var(--gradient-primary);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 22px;
+      z-index: 999;
+      box-shadow: var(--shadow-lg);
+      transition: var(--transition);
+    }
+
+    #scrollTopBtn:hover {
+      transform: scale(1.15) translateY(-3px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--color-dark);
+      color: white;
+      padding: clamp(40px, 6vw, 80px) 5% 30px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-column h4 {
+      color: var(--color-primary);
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .footer-column p,
+    .footer-column a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 10px;
+      transition: var(--transition);
+    }
+
+    .footer-column a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      transition: var(--transition);
+      margin: 0;
+    }
+
+    .social-links a:hover {
+      background: var(--gradient-primary);
+      border-color: var(--color-primary);
+      transform: translateY(-4px);
+      padding: 0;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+    }
+
+    /* Animations */
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: min(320px,85vw);
+        height: 100vh;
+        background: white;
+        box-shadow: var(--shadow-xl);
+        transition: right 0.3s ease;
+        z-index: 1001;
+        flex-direction: column;
+      }
+
+      nav.active {
+        right: 0;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 100px 20px 30px;
+        height: 100%;
+        overflow-y: auto;
+        width: 100%;
+      }
+
+      nav ul li {
+        width: 100%;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+      }
+
+      nav ul li a {
+        color: var(--color-dark);
+        padding: 16px 12px;
+        font-size: 16px;
+      }
+
+      nav ul li a::after {
+        display: none;
+      }
+
+      nav ul li a:hover {
+        background: rgba(246,135,4,0.1);
+        color: var(--color-primary);
+      }
+
+      body.menu-open::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0,0,0,0.5);
+        z-index: 1000;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .hero {
+        height: clamp(400px, 60vh, 600px);
+      }
+
+      .dots {
+        bottom: 20px;
+        padding: 10px 18px;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+      }
+
+      .opportunity-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .cta-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+
+      #scrollTopBtn {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        height: clamp(350px, 50vh, 500px);
+      }
+
+      .opportunity-image {
+        height: 240px;
+      }
+
+      .requirements-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+<div id="loader">
+  <div class="spinner"></div>
+</div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="logo">
+      <i class="fas fa-graduation-cap"></i>
+      Poder do Saber
+    </div>
+    
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+      <i class="fas fa-times"></i>
+    </button>
+    
+    <nav id="nav">
+      <ul id="menu">
+        <li><a href="index.html">Página Inicial</a></li>
+        <li><a href="nossos cursos.html">Cursos</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Slider -->
+  <div class="hero" id="home">
+    <img src="sala de aula.jpg" alt="Estudantes aprendendo" class="active">
+    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200" alt="Sala de aula moderna">
+    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1200" alt="Formação profissional">
+    <img src="https://images.unsplash.com/photo-5523240795612-9a054b0db644?w=1200" alt="Trabalho em equipa">
+    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200" alt="Certificação e sucesso">
+    
+    <div class="hero-content">
+      <h1 class="hero-title">Transforme o Seu Futuro</h1>
+      <p class="hero-subtitle">Capacitação profissional de excelência para o mercado de trabalho</p>
+    
+    </div>
+    
+    <div class="dots"></div>
+  </div>
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <div class="section-badge">
+      <i class="fas fa-award"></i>
+      Centro de Excelência
+    </div>
+    
+    <h1>Bem-vindo ao Poder do Saber</h1>
+    
+    <p>
+      Capacitamos você a ter uma melhor habilidade profissional que permitirá estar pronto para o mercado de trabalho. 
+      Aprenda com teoria e prática através de conhecimentos testados e aplicados na vida real. Encontre os melhores 
+      cursos técnicos aqui no nosso centro e construa um futuro melhor para si mesmo.
+    </p>
+  </section>
+
+  <!-- Requirements Section -->
+  <section class="requirements-section" id="matricula">
+    <div class="requirements-container">
+      <div class="requirements-header">
+        <div class="section-badge">
+          <i class="fas fa-clipboard-check"></i>
+          Processo Simples
+        </div>
+        <h2>Critérios para Matrícula</h2>
+        <p>Siga estes passos simples para se matricular nos nossos cursos</p>
+      </div>
+
+      <ul class="requirements-list">
+        <li class="requirement-item">
+          <div class="requirement-icon">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <p>Preencha o nosso formulário de inscrição online</p>
+        </li>
+
+        <li class="requirement-item">
+          <div class="requirement-icon">
+            <i class="fas fa-certificate"></i>
+          </div>
+          <p>Certificado original acompanhado com uma cópia colorida</p>
+        </li>
+
+        <li class="requirement-item">
+          <div class="requirement-icon">
+            <i class="fas fa-images"></i>
+          </div>
+          <p>2 fotos tipo passe recentes</p>
+        </li>
+
+        <li class="requirement-item">
+          <div class="requirement-icon">
+            <i class="fas fa-id-card"></i>
+          </div>
+          <p>Bilhete de identidade original</p>
+        </li>
+
+        <li class="requirement-item">
+          <div class="requirement-icon">
+            <i class="fas fa-folder"></i>
+          </div>
+          <p>Capa de processo para organização de documentos</p>
+        </li>
+
+        <li class="requirement-item">
+          <div class="requirement-icon">
+            <i class="fas fa-tools"></i>
+          </div>
+          <p>Aquisição dos equipamentos para o curso inscrito</p>
+        </li>
+
+        <li class="requirement-item">
+          <div class="requirement-icon">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+          <p>Pagamento da inscrição: 5.000 kwanzas</p>
+        </li>
+
+        <li class="requirement-item">
+          <div class="requirement-icon">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <p>Certificado disponível uma semana após conclusão do curso</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Opportunity Section -->
+  <section class="opportunity-section" id="cursos">
+    <div class="welcome-section" style="padding-bottom: 0;">
+      <div class="section-badge">
+        <i class="fas fa-rocket"></i>
+        Oportunidades
+      </div>
+      <h2>Construa Sua Oportunidade</h2>
+      <p>Não hesite! Faça a sua história a partir de agora mesmo. Só você poderá mudar o seu rumo - capacite-se já!</p>
+    </div>
+
+    <div class="opportunity-grid">
+      <div class="opportunity-card">
+        <div class="opportunity-image">
+          <img src="img61.jpg" alt="Estudante determinado">
+          <div class="opportunity-overlay">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+        </div>
+        <div class="opportunity-content">
+          <h3>Construa Seu Futuro</h3>
+          <div class="opportunity-divider"></div>
+          <p>
+            Organize as estratégias para construir, para alcançar o seu objectivo capacite-se e torna o seu curriculo mais atraente aos ilhos dos recurtadores, cursos extremamente profissionais com especialistas com muita competência.
+          </p>
+        </div>
+      </div>
+
+      <div class="opportunity-grid">
+      <div class="opportunity-card">
+        <div class="opportunity-image">
+          <img src="img27.jpg" alt="Estudante determinado">
+          <div class="opportunity-overlay">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+        </div>
+        <div class="opportunity-content">
+          <h3>Conhecimento é poder</h3>
+          <div class="opportunity-divider"></div>
+          <p>
+            A melhor forma de se capacitar é aprender construir ideias e solução que podem ser aplicada na vida cotideana, investe o seu tempo em suas habilidades profissionais não deixes passar essa oportunidade, crie voce mesmo um futuro melhor sem sensura e sem interropções.
+          </p>
+        </div>
+      </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+  // Seleciona elementos
+  const menuToggle = document.getElementById('menu-toggle');
+  const nav = document.getElementById('nav');
+  const body = document.body;
+
+  // Ao clicar no botão, alterna menu
+  menuToggle.addEventListener('click', () => {
+    nav.classList.toggle('active');          // Abre/fecha nav
+    menuToggle.classList.toggle('active');   // Troca ícone
+    body.classList.toggle('menu-open');      // Bloqueia scroll do body
+  });
+
+  // Fecha menu ao clicar em qualquer link
+  document.querySelectorAll('#menu li a').forEach(link => {
+    link.addEventListener('click', () => {
+      if(nav.classList.contains('active')){
+        nav.classList.remove('active');
+        menuToggle.classList.remove('active');
+        body.classList.remove('menu-open');
+      }
+    });
+  });
+
+  // Fecha menu se clicar fora (opcional)
+  body.addEventListener('click', (e) => {
+    if(body.classList.contains('menu-open') && !nav.contains(e.target) && !menuToggle.contains(e.target)){
+      nav.classList.remove('active');
+      menuToggle.classList.remove('active');
+      body.classList.remove('menu-open');
+    }
+  });
+
+   // Quando a página terminar de carregar, remove o loader
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    loader.style.opacity = '0';
+    loader.style.transition = 'opacity 0.5s ease';
+    setTimeout(() => loader.style.display = 'none', 800);
+  });
+</script>
+</body>
+</html>
+      
+
+      
+      

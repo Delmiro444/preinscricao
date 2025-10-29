@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Call Center Soluções</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+:root {
+  --primary-gradient: linear-gradient(246.66deg, #F68704 16.35%, #F66E13 74.14%);
+  --secondary-blue: #003a8c;
+  --accent-blue: #0f8bf1;
+  --gold: #f7c948;
+  --dark: #111;
+  --light: #fff;
+  --gray: #666;
+  --light-gray: #f8f9fa;
+  --shadow: 0 10px 30px rgba(0,0,0,0.1);
+  --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* Header */
+header {
+  background: var(--primary-gradient);
+  padding: 15px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow);
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.logo { font-size: 2rem; font-weight: 700; color: var(--light); }
+
+/* Hamburguer */
+.hamburger { display: none; flex-direction: column; justify-content: space-between; width: 30px; height: 21px; cursor: pointer; z-index: 1101; }
+.hamburger span { display: block; height: 3px; width: 100%; background: #fff; border-radius: 5px; transition: 0.3s; }
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+/* Menu desktop */
+.nav-menu { display: flex; gap: 30px; list-style: none; }
+.nav-link { color: var(--light); text-decoration: none; font-weight: 600; transition: var(--transition); }
+.nav-link:hover { color: var(--gold); }
+
+/* Overlay (fundo escuro) */
+.overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; }
+.overlay.active { display: block; }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-menu { position: fixed; top: 0; right: -100%; flex-direction: column; align-items: center; justify-content: center; background: #111; width: 70%; height: 100vh; gap: 20px; transition: right 0.3s ease-in-out; z-index: 1100; }
+  .nav-menu.active { right: 0; }
+  .nav-link { color: #fff; font-size: 1.3rem; padding: 15px; display: block; }
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, rgba(0,58,140,0.8), rgba(246,135,4,0.8)), url('img0.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--light);
+}
+
+.hero-content { max-width: 800px; padding: 0 20px; }
+.hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 20px; }
+.hero p { font-size: clamp(1.1rem, 2vw, 1.3rem); margin-bottom: 15px; }
+
+/* Banners Section */
+.banners {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 60px auto 40px auto;
+  padding: 0 20px;
+}
+
+.banner-card {
+  background: var(--primary-gradient);
+  color: var(--light);
+  padding: 30px 20px;
+  border-radius: 15px;
+  text-align: center;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+.banner-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+
+.banner-card i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: var(--gold);
+}
+
+.banner-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.banner-card p { font-size: 1rem; line-height: 1.5; }
+
+/* Footer */
+.footer {
+  background: var(--dark);
+  color: var(--light);
+  padding: 40px 20px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Header -->
+<header>
+  <div class="header-container">
+    <div class="logo">Call Center Soluções</div>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html" class="nav-link">Página inicial</a></li>
+      
+      <li><a href="Serviços.html" class="nav-link">Serviços</a></li>
+      
+      <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>Esteja ligado sempre com a nossa equipa</h1>
+    <p>Chamadas: Telemóvel, WhatsApp e outros canais digitais</p>
+    <p>Atendimento: O mais rápido e eficiente possível</p>
+  </div>
+</section>
+
+<!-- Banners de Destaque da Equipa -->
+<section class="banners">
+  <div class="banner-card">
+    <i class="fas fa-award"></i>
+    <h3>Excelência no Atendimento</h3>
+    <p>Os nossos colaboradores garantem um atendimento de alta qualidade em todos os canais.</p>
+  </div>
+  <div class="banner-card">
+    <i class="fas fa-headset"></i>
+    <h3>Suporte Profissional</h3>
+    <p>Profissionais qualificados para resolver qualquer dúvida ou problema de forma rápida.</p>
+  </div>
+  <div class="banner-card">
+    <i class="fas fa-users"></i>
+    <h3>Equipa Dedicada</h3>
+    <p>Trabalhamos juntos para oferecer o melhor serviço, com compromisso e eficiência.</p>
+  </div>
+</section>
+
+
+
+<!-- Script -->
+<script>
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
+const overlay = document.getElementById('overlay');
+
+// Abre/fecha menu
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navMenu.classList.toggle('active');
+  overlay.classList.toggle('active');
+});
+
+// Fecha menu ao clicar em overlay
+overlay.addEventListener('click', () => {
+  hamburger.classList.remove('active');
+  navMenu.classList.remove('active');
+  overlay.classList.remove('active');
+});
+
+// Fecha menu ao clicar em um link
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navMenu.classList.remove('active');
+    overlay.classList.remove('active');
+  });
+});
+</script>
+
+</body>
+</html>
